@@ -1,6 +1,6 @@
 --!strict
 --[[
-	StateMachine (v1.0.0)
+	StateMachine (v1.1.0)
 	A lightweight, zero-dependency, strictly-typed Finite State Machine (FSM) for Luau / Roblox.
 
 	Features:
@@ -56,8 +56,6 @@
 		Immediately changes the current state to `state`, bypassing transition rules.
 ]]
 
-local StateMachine = {}
-StateMachine.__index = StateMachine
 
 export type Transitions = { [string]: { string } }
 
@@ -68,8 +66,20 @@ export type StateMachine = typeof(setmetatable(
 		transitions: Transitions,
 		debugMode: boolean
 	},
-	StateMachine
+	{} :: StateMachineImpl
 ))
+
+type StateMachineImpl = {
+	__index: StateMachineImpl,
+	new: (initialState: string, transitions: Transitions, debugMode: boolean?) -> StateMachine,
+	getState: (self: StateMachine) -> string,
+	canTransitionTo: (self: StateMachine, nextState: string) -> boolean,
+	transitionTo: (self: StateMachine, nextState: string) -> boolean,
+	forceSet: (self: StateMachine, state: string) -> ()
+}
+
+local StateMachine = {} :: StateMachineImpl
+StateMachine.__index = StateMachine
 
 function StateMachine.new(initialState: string, transitions: Transitions, debugMode: boolean?): StateMachine
 	local self = setmetatable({}, StateMachine) :: StateMachine
