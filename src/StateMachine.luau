@@ -39,7 +39,7 @@
 	--------------------------------------------------------------------------------
 	API REFERENCE
 	--------------------------------------------------------------------------------
-	StateMachine.new(initialState: string, transitions: Transitions) -> StateMachine
+	StateMachine.new(initialState: string, transitions: Transitions, debugMode: boolean?) -> StateMachine
 		Creates a new StateMachine instance starting at `initialState`.
 
 	fsm:getState() -> string
