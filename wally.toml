@@ -1,0 +1,9 @@
+[package]
+name = "alyachan000/fsm"
+version = "1.1.0"
+description = "A self-contained StateMachine requiring 0 external dependencies to set up"
+license = "MIT"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+repository = "https://github.com/alyachan000/fsm"
+exclude = ["aftman.toml", "wally.exe"]
